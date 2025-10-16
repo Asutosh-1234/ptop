@@ -1,0 +1,398 @@
+/* Custom styles to complement Tailwind CSS */
+body {
+    font-family: 'Inter', sans-serif;
+}
+
+/* Enhanced card styling for dashboard */
+.dashboard-card {
+    background: white;
+    border-radius: 1rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    transition: all 0.3s ease;
+}
+
+.dashboard-card:hover {
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    transform: translateY(-2px);
+}
+
+/* Progress bar animations */
+.progress-fill {
+    transition: width 0.8s ease-in-out;
+}
+
+/* Button hover effects */
+.btn-primary {
+    background: linear-gradient(135deg, #f97316, #ea580c);
+    box-shadow: 0 4px 14px 0 rgba(249, 115, 22, 0.39);
+    transition: all 0.3s ease;
+    transform: translateY(0);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px 0 rgba(249, 115, 22, 0.5);
+}
+
+/* Floating animation for icons */
+.icon-float {
+    transition: transform 0.3s ease;
+}
+
+.icon-float:hover {
+    transform: scale(1.1) translateY(-2px);
+}
+
+/* Gradient background animation */
+.gradient-bg {
+    background: linear-gradient(-45deg, #fed7aa, #fef3c7, #ffffff, #fed7aa);
+    background-size: 400% 400%;
+    animation: gradient-shift 15s ease infinite;
+}
+
+@keyframes gradient-shift {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* Pulse animation for streak indicators */
+.pulse-orange {
+    animation: pulse-orange 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse-orange {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: .7;
+    }
+}
+
+/* Enhanced modal styling */
+.modal-content {
+    border-radius: 1rem;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
+
+/* Smooth transitions for all interactive elements */
+* {
+    transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out, border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f5f9;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #f97316;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #ea580c;
+}
+
+/* Focus states for accessibility */
+.focus-orange:focus {
+    outline: 2px solid #f97316;
+    outline-offset: 2px;
+}
+
+/* Loading skeleton animation */
+.skeleton {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: loading 1.5s infinite;
+}
+
+@keyframes loading {
+    0% {
+        background-position: 200% 0;
+    }
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+/* Stats card specific styling */
+.stats-card {
+    background: white;
+    border-radius: 1rem;
+    padding: 1.5rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    border-left: 4px solid;
+}
+
+.stats-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+/* Motivational banner styling */
+.motivational-banner {
+    background: linear-gradient(135deg, #f97316 0%, #dc2626 100%);
+    border-radius: 1rem;
+    box-shadow: 0 10px 15px -3px rgba(249, 115, 22, 0.3);
+}
+
+/* Mobile Navigation Toggle */
+.mobile-menu-toggle {
+    display: none;
+}
+
+.mobile-nav-overlay {
+    display: none;
+}
+
+/* Responsive Design Media Queries */
+
+/* Mobile Devices (max-width: 768px) */
+@media (max-width: 768px) {
+    /* Hide sidebar by default on mobile */
+    nav {
+        position: fixed;
+        left: -100%;
+        top: 0;
+        height: 100vh;
+        z-index: 50;
+        transition: left 0.3s ease-in-out;
+    }
+
+    nav.mobile-open {
+        left: 0;
+    }
+
+    /* Show mobile menu toggle button */
+    .mobile-menu-toggle {
+        display: block;
+        position: fixed;
+        top: 1rem;
+        left: 1rem;
+        z-index: 60;
+        background: #f97316;
+        color: white;
+        border: none;
+        padding: 0.75rem;
+        border-radius: 0.5rem;
+        cursor: pointer;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Mobile navigation overlay */
+    .mobile-nav-overlay {
+        display: block;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 45;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    .mobile-nav-overlay.active {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    /* Main content adjustments for mobile */
+    main {
+        margin-left: 0 !important;
+        padding: 1rem !important;
+    }
+
+    /* Card grid adjustments */
+    .grid-cols-1.md\\:grid-cols-2.lg\\:grid-cols-4 {
+        grid-template-columns: 1fr !important;
+    }
+
+    .grid-cols-1.lg\\:grid-cols-2 {
+        grid-template-columns: 1fr !important;
+    }
+
+    .grid-cols-1.md\\:grid-cols-3 {
+        grid-template-columns: 1fr !important;
+    }
+
+    /* Stats cards stack vertically */
+    .stats-card {
+        margin-bottom: 1rem;
+    }
+
+    /* Typography adjustments for mobile */
+    h2 {
+        font-size: 1.875rem !important;
+        line-height: 2.25rem !important;
+    }
+
+    h3 {
+        font-size: 1.25rem !important;
+        line-height: 1.75rem !important;
+    }
+
+    /* Button adjustments */
+    .btn-primary {
+        width: 100%;
+        padding: 1rem !important;
+        font-size: 1rem !important;
+    }
+
+    /* Progress bars */
+    .progress-fill {
+        height: 0.75rem !important;
+    }
+
+    /* Weekly schedule grid */
+    .grid-cols-1.md\\:grid-cols-7 {
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 0.5rem !important;
+    }
+
+    /* Achievement cards */
+    .grid-cols-1.md\\:grid-cols-2.lg\\:grid-cols-3 {
+        grid-template-columns: 1fr !important;
+    }
+
+    /* Modal adjustments */
+    #add-card-modal > div {
+        margin: 1rem !important;
+        max-width: calc(100% - 2rem) !important;
+        width: calc(100% - 2rem) !important;
+    }
+
+    /* Flashcard container */
+    #flashcard-container {
+        max-width: 100% !important;
+    }
+
+    #flashcard {
+        height: 20rem !important;
+    }
+}
+
+/* Tablet Devices (max-width: 1024px) */
+@media (max-width: 1024px) and (min-width: 769px) {
+    /* Sidebar adjustments for tablets */
+    nav {
+        width: 20rem !important;
+    }
+
+    /* Main content margin */
+    main {
+        margin-left: 20rem !important;
+    }
+
+    /* Grid adjustments for tablets */
+    .grid-cols-1.md\\:grid-cols-2.lg\\:grid-cols-4 {
+        grid-template-columns: repeat(2, 1fr) !important;
+    }
+
+    .grid-cols-1.lg\\:grid-cols-2 {
+        grid-template-columns: 1fr !important;
+    }
+
+    /* Stats cards */
+    .grid-cols-1.md\\:grid-cols-3 {
+        grid-template-columns: repeat(2, 1fr) !important;
+    }
+
+    /* Weekly schedule */
+    .grid-cols-1.md\\:grid-cols-7 {
+        grid-template-columns: repeat(4, 1fr) !important;
+    }
+
+    /* Achievement cards */
+    .grid-cols-1.md\\:grid-cols-2.lg\\:grid-cols-3 {
+        grid-template-columns: repeat(2, 1fr) !important;
+    }
+}
+
+/* Large screens (min-width: 1025px) - Current styles work well */
+@media (min-width: 1025px) {
+    /* Ensure sidebar is visible on desktop */
+    nav {
+        position: static !important;
+        left: 0 !important;
+    }
+
+    .mobile-menu-toggle {
+        display: none !important;
+    }
+
+    main {
+        margin-left: 16rem !important;
+    }
+}
+
+/* Extra responsive adjustments */
+@media (max-width: 640px) {
+    /* Even smaller mobile screens */
+    .text-4xl {
+        font-size: 1.5rem !important;
+        line-height: 2rem !important;
+    }
+
+    .text-3xl {
+        font-size: 1.25rem !important;
+        line-height: 1.75rem !important;
+    }
+
+    /* Padding adjustments */
+    .p-8 {
+        padding: 1rem !important;
+    }
+
+    .p-6 {
+        padding: 1rem !important;
+    }
+
+    /* Gap adjustments */
+    .gap-6 {
+        gap: 1rem !important;
+    }
+
+    .gap-8 {
+        gap: 1.5rem !important;
+    }
+
+    /* Modal positioning */
+    #add-card-modal {
+        padding: 1rem !important;
+    }
+}
+
+/* Touch device optimizations */
+@media (hover: none) and (pointer: coarse) {
+    /* Reduce hover effects on touch devices */
+    .dashboard-card:hover {
+        transform: none !important;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06) !important;
+    }
+
+    .btn-primary:hover {
+        transform: none !important;
+        box-shadow: 0 4px 14px 0 rgba(249, 115, 22, 0.39) !important;
+    }
+
+    .icon-float:hover {
+        transform: none !important;
+    }
+}

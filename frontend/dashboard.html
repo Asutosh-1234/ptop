@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learning Accelerator</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body class="bg-gradient-to-br from-orange-50 via-white to-orange-25 font-sans text-slate-800 flex antialiased min-h-screen">
+
+    <!-- Sidebar Navigation -->
+    <nav class="w-64 bg-white border-r border-slate-200 p-6 flex-shrink-0 flex flex-col shadow-lg">
+        <div class="flex items-center gap-3 mb-10">
+            <div class="bg-orange-500 text-white p-2 rounded-xl shadow-md">
+                <i class="ph-rocket-launch-bold text-2xl"></i>
+            </div>
+            <h1 class="text-xl font-bold text-slate-900">Accelerator</h1>
+        </div>
+        <ul class="space-y-3">
+            <li>
+                <a href="dashboard.html" id="nav-dashboard" class="flex items-center gap-3 px-4 py-3 rounded-xl bg-orange-50 text-orange-700 font-semibold shadow-sm">
+                    <i class="ph-chart-pie-slice-bold text-lg"></i> Dashboard
+                </a>
+            </li>
+            <li>
+                <a href="flashcards.html" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600 hover:bg-slate-50 hover:text-slate-800 transition-colors">
+                    <i class="ph-cards-bold text-lg"></i> Flashcards
+                </a>
+            </li>
+            <li>
+                <a href="planner.html" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600 hover:bg-slate-50 hover:text-slate-800 transition-colors">
+                    <i class="ph-calendar-check-bold text-lg"></i> Planner
+                </a>
+            </li>
+            <li>
+                <a href="gaps.html" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600 hover:bg-slate-50 hover:text-slate-800 transition-colors">
+                    <i class="ph-magnifying-glass-bold text-lg"></i> Gap Identifier
+                </a>
+            </li>
+            <li>
+                <a href="achievements.html" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600 hover:bg-slate-50 hover:text-slate-800 transition-colors">
+                    <i class="ph-medal-bold text-lg"></i> Achievements
+                </a>
+            </li>
+        </ul>
+        <div class="mt-auto">
+             <button id="add-card-button" class="w-full flex items-center justify-center gap-2 bg-orange-500 text-white font-semibold py-3 px-4 rounded-xl hover:bg-orange-600 transition-all duration-200 shadow-md hover:shadow-lg transform hover:-translate-y-0.5">
+                <i class="ph-plus-circle-bold text-lg"></i> Add New Card
+            </button>
+            <div class="mt-4">
+                <button id="logout-btn" class="w-full flex items-center justify-center gap-2 text-slate-600 hover:text-slate-800 py-2 px-4 rounded-lg hover:bg-slate-50 transition-colors">
+                    <i class="ph-sign-out-bold text-lg"></i> Logout
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-1 overflow-y-auto bg-gradient-to-br from-orange-50 via-white to-orange-25">
+        <div class="max-w-7xl mx-auto">
+            <!-- Page Content Container -->
+            <div id="page-content">
+                <!-- Dashboard Overview Page (Default) -->
+                <div id="dashboard-page" class="page-content">
+                    <!-- Header -->
+                    <header class="mb-8">
+                        <h2 class="text-4xl font-bold text-slate-900 mb-2">Welcome back! 🚀</h2>
+                        <p class="text-lg text-slate-600">Ready to accelerate your learning journey?</p>
+                    </header>
+
+                    <!-- Stats Overview Cards -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                        <!-- Study Streak Card -->
+                        <div class="bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 p-6 border-l-4 border-orange-500">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-sm font-medium text-slate-600 mb-1">Study Streak</p>
+                                    <p class="text-3xl font-bold text-orange-600">12 days</p>
+                                    <p class="text-xs text-slate-500 mt-1">🔥 Keep it up!</p>
+                                </div>
+                                <div class="bg-orange-100 p-3 rounded-full">
+                                    <i class="ph-flame-bold text-2xl text-orange-600"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Cards Reviewed Today -->
+                        <div class="bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 p-6 border-l-4 border-green-500">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-sm font-medium text-slate-600 mb-1">Today</p>
+                                    <p class="text-3xl font-bold text-green-600">24</p>
+                                    <p class="text-xs text-slate-500 mt-1">cards reviewed</p>
+                                </div>
+                                <div class="bg-green-100 p-3 rounded-full">
+                                    <i class="ph-check-circle-bold text-2xl text-green-600"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Total Cards -->
+                        <div class="bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 p-6 border-l-4 border-blue-500">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-sm font-medium text-slate-600 mb-1">Total Cards</p>
+                                    <p class="text-3xl font-bold text-blue-600">156</p>
+                                    <p class="text-xs text-slate-500 mt-1">across all decks</p>
+                                </div>
+                                <div class="bg-blue-100 p-3 rounded-full">
+                                    <i class="ph-cards-bold text-2xl text-blue-600"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Accuracy Rate -->
+                        <div class="bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 p-6 border-l-4 border-purple-500">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-sm font-medium text-slate-600 mb-1">Accuracy</p>
+                                    <p class="text-3xl font-bold text-purple-600">89%</p>
+                                    <p class="text-xs text-slate-500 mt-1">this week</p>
+                                </div>
+                                <div class="bg-purple-100 p-3 rounded-full">
+                                    <i class="ph-target-bold text-2xl text-purple-600"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Progress Section -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                        <!-- Weekly Progress -->
+                        <div class="bg-white rounded-2xl shadow-lg p-6">
+                            <h3 class="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2">
+                                <i class="ph-chart-line-up-bold text-orange-500"></i>
+                                Weekly Progress
+                            </h3>
+                            <div class="space-y-4">
+                                <div>
+                                    <div class="flex justify-between items-center mb-2">
+                                        <span class="text-sm font-medium text-slate-600">Mon</span>
+                                        <span class="text-sm font-bold text-orange-600">12 cards</span>
+                                    </div>
+                                    <div class="w-full bg-slate-200 rounded-full h-2">
+                                        <div class="bg-orange-500 h-2 rounded-full progress-fill" style="width: 60%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between items-center mb-2">
+                                        <span class="text-sm font-medium text-slate-600">Tue</span>
+                                        <span class="text-sm font-bold text-orange-600">18 cards</span>
+                                    </div>
+                                    <div class="w-full bg-slate-200 rounded-full h-2">
+                                        <div class="bg-orange-500 h-2 rounded-full progress-fill" style="width: 90%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between items-center mb-2">
+                                        <span class="text-sm font-medium text-slate-600">Wed</span>
+                                        <span class="text-sm font-bold text-orange-600">15 cards</span>
+                                    </div>
+                                    <div class="w-full bg-slate-200 rounded-full h-2">
+                                        <div class="bg-orange-500 h-2 rounded-full progress-fill" style="width: 75%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between items-center mb-2">
+                                        <span class="text-sm font-medium text-slate-600">Thu</span>
+                                        <span class="text-sm font-bold text-orange-600">22 cards</span>
+                                    </div>
+                                    <div class="w-full bg-slate-200 rounded-full h-2">
+                                        <div class="bg-orange-500 h-2 rounded-full progress-fill" style="width: 100%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between items-center mb-2">
+                                        <span class="text-sm font-medium text-slate-600">Fri</span>
+                                        <span class="text-sm font-bold text-orange-600">8 cards</span>
+                                    </div>
+                                    <div class="w-full bg-slate-200 rounded-full h-2">
+                                        <div class="bg-orange-500 h-2 rounded-full progress-fill" style="width: 40%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Quick Actions -->
+                        <div class="bg-white rounded-2xl shadow-lg p-6">
+                            <h3 class="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2">
+                                <i class="ph-lightning-bold text-orange-500"></i>
+                                Quick Actions
+                            </h3>
+                            <div class="space-y-3">
+                                <button class="w-full flex items-center gap-3 p-4 bg-orange-50 hover:bg-orange-100 rounded-xl transition-colors group">
+                                    <i class="ph-cards-bold text-xl text-orange-600 group-hover:scale-110 transition-transform"></i>
+                                    <div class="text-left">
+                                        <p class="font-semibold text-slate-900">Continue Studying</p>
+                                        <p class="text-sm text-slate-600">Resume your flashcard session</p>
+                                    </div>
+                                </button>
+                                <button class="w-full flex items-center gap-3 p-4 bg-blue-50 hover:bg-blue-100 rounded-xl transition-colors group">
+                                    <i class="ph-plus-circle-bold text-xl text-blue-600 group-hover:scale-110 transition-transform"></i>
+                                    <div class="text-left">
+                                        <p class="font-semibold text-slate-900">Add New Cards</p>
+                                        <p class="text-sm text-slate-600">Create more flashcards</p>
+                                    </div>
+                                </button>
+                                <button class="w-full flex items-center gap-3 p-4 bg-green-50 hover:bg-green-100 rounded-xl transition-colors group">
+                                    <i class="ph-chart-pie-slice-bold text-xl text-green-600 group-hover:scale-110 transition-transform"></i>
+                                    <div class="text-left">
+                                        <p class="font-semibold text-slate-900">View Analytics</p>
+                                        <p class="text-sm text-slate-600">Check your learning insights</p>
+                                    </div>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Motivational Message -->
+                    <div class="bg-gradient-to-r from-orange-500 to-red-500 rounded-2xl shadow-lg p-8 text-white">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h3 class="text-2xl font-bold mb-2">You're on fire! 🔥</h3>
+                                <p class="text-orange-100">You've maintained a 12-day study streak. Amazing progress!</p>
+                            </div>
+                            <div class="text-6xl">🎯</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Flashcards Page -->
+                <div id="flashcards-page" class="page-content hidden">
+                    <header class="mb-8">
+                        <h2 class="text-4xl font-bold text-slate-900 mb-2 flex items-center gap-3">
+                            <i class="ph-cards-bold text-orange-500"></i>
+                            Flashcards
+                        </h2>
+                        <p class="text-lg text-slate-600">Master your knowledge through spaced repetition.</p>
+                    </header>
+
+                    <!-- Flashcard Controls -->
+                    <div class="flex flex-wrap gap-4 mb-6">
+                        <div class="flex items-center gap-2">
+                            <span class="text-sm font-medium text-slate-600">Deck:</span>
+                            <select id="flashcard-deck-selector" class="bg-white border-2 border-slate-200 rounded-lg px-4 py-2 focus:outline-none focus:border-orange-500">
+                                <option value="math">Mathematics</option>
+                                <option value="science">Science</option>
+                                <option value="history">History</option>
+                            </select>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <span class="text-sm font-medium text-slate-600">Card <span id="current-card-num">1</span> of <span id="total-cards">3</span></span>
+                            <div class="w-32 bg-slate-200 rounded-full h-2">
+                                <div class="bg-orange-500 h-2 rounded-full progress-fill" style="width: 33%"></div>
+                            </div>
+                        </div>
+                        <button class="bg-slate-100 hover:bg-slate-200 text-slate-600 px-4 py-2 rounded-lg transition-colors flex items-center gap-2">
+                            <i class="ph-arrow-counter-clockwise-bold"></i>
+                            Reset Session
+                        </button>
+                    </div>
+
+                    <!-- Flashcard Container -->
+                    <div class="max-w-2xl mx-auto mb-8">
+                        <div id="flashcard-container" class="perspective">
+                            <div id="flashcard" class="card relative w-full h-80 rounded-2xl shadow-xl cursor-pointer bg-white">
+                                <!-- Front of card -->
+                                <div id="card-front" class="card-face absolute w-full h-full flex items-center justify-center p-8">
+                                    <div class="text-center">
+                                        <p id="card-question" class="text-2xl font-semibold text-slate-800 mb-4">What is spaced repetition?</p>
+                                        <p class="text-slate-500">Click to reveal answer</p>
+                                    </div>
+                                </div>
+                                <!-- Back of card -->
+                                <div id="card-back" class="card-face card-back absolute w-full h-full flex items-center justify-center p-8 bg-slate-800 rounded-2xl">
+                                    <p id="card-answer" class="text-2xl text-center text-white">A learning technique that increases the intervals of time between subsequent reviews of previously learned material to exploit the psychological spacing effect.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Session Stats -->
+                        <div class="grid grid-cols-2 gap-4 mt-6">
+                            <div class="bg-green-50 rounded-xl p-4 text-center">
+                                <p class="text-2xl font-bold text-green-600" id="mastered-count">2</p>
+                                <p class="text-sm text-slate-600">Mastered</p>
+                            </div>
+                            <div class="bg-orange-50 rounded-xl p-4 text-center">
+                                <p class="text-2xl font-bold text-orange-600" id="remaining-count">1</p>
+                                <p class="text-sm text-slate-600">Remaining</p>
+                            </div>
+                        </div>
+
+                        <!-- Answer Buttons -->
+                        <div id="answer-buttons" class="mt-8 flex justify-center gap-4 hidden">
+                            <button id="incorrect-btn" class="px-8 py-4 bg-red-100 text-red-700 font-bold rounded-xl text-lg flex items-center justify-center gap-2 hover:bg-red-200 transition-all transform hover:scale-105">
+                                <i class="ph-x-bold"></i> Incorrect
+                            </button>
+                            <button id="correct-btn" class="px-8 py-4 bg-green-100 text-green-700 font-bold rounded-xl text-lg flex items-center justify-center gap-2 hover:bg-green-200 transition-all transform hover:scale-105">
+                                <i class="ph-check-bold"></i> Correct
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Progress Analytics Page -->
+                <div id="progress-analytics-page" class="page-content hidden">
+                    <header class="mb-8">
+                        <h2 class="text-4xl font-bold text-slate-900 mb-2 flex items-center gap-3">
+                            <i class="ph-chart-pie-slice-bold text-orange-500"></i>
+                            Progress Analytics
+                        </h2>
+                        <p class="text-lg text-slate-600">Track your learning journey and achievements.</p>
+                    </header>
+
+                    <!-- Overall Statistics -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                        <div class="bg-gradient-to-br from-orange-500 to-orange-600 rounded-2xl shadow-lg p-6 text-white">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-sm font-medium opacity-90 mb-1">Total XP Earned</p>
+                                    <p class="text-3xl font-bold">12,847</p>
+                                </div>
+                                <div class="bg-white bg-opacity-20 p-3 rounded-full">
+                                    <i class="ph-star-bold text-2xl"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-gradient-to-br from-green-500 to-green-600 rounded-2xl shadow-lg p-6 text-white">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-sm font-medium opacity-90 mb-1">Overall Accuracy</p>
+                                    <p class="text-3xl font-bold">87%</p>
+                                </div>
+                                <div class="bg-white bg-opacity-20 p-3 rounded-full">
+                                    <i class="ph-target-bold text-2xl"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-gradient-to-br from-blue-500 to-blue-600 rounded-2xl shadow-lg p-6 text-white">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-sm font-medium opacity-90 mb-1">Study Hours</p>
+                                    <p class="text-3xl font-bold">127h</p>
+                                </div>
+                                <div class="bg-white bg-opacity-20 p-3 rounded-full">
+                                    <i class="ph-clock-bold text-2xl"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Subject Mastery -->
+                    <div class="bg-white rounded-2xl shadow-lg p-6 mb-8">
+                        <h3 class="text-xl font-bold text-slate-900 mb-6 flex items-center gap-2">
+                            <i class="ph-graduation-cap-bold text-orange-500"></i>
+                            Subject Mastery
+                        </h3>
+                        <div class="space-y-6">
+                            <div>
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="font-semibold text-slate-900">Mathematics</span>
+                                    <span class="text-sm font-bold text-green-600">92% Mastered</span>
+                                </div>
+                                <div class="w-full bg-slate-200 rounded-full h-3">
+                                    <div class="bg-green-500 h-3 rounded-full progress-fill" style="width: 92%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="font-semibold text-slate-900">Science</span>
+                                    <span class="text-sm font-bold text-blue-600">78% Mastered</span>
+                                </div>
+                                <div class="w-full bg-slate-200 rounded-full h-3">
+                                    <div class="bg-blue-500 h-3 rounded-full progress-fill" style="width: 78%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="font-semibold text-slate-900">History</span>
+                                    <span class="text-sm font-bold text-purple-600">65% Mastered</span>
+                                </div>
+                                <div class="w-full bg-slate-200 rounded-full h-3">
+                                    <div class="bg-purple-500 h-3 rounded-full progress-fill" style="width: 65%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="font-semibold text-slate-900">Languages</span>
+                                    <span class="text-sm font-bold text-orange-600">84% Mastered</span>
+                                </div>
+                                <div class="w-full bg-slate-200 rounded-full h-3">
+                                    <div class="bg-orange-500 h-3 rounded-full progress-fill" style="width: 84%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Learning Velocity & Achievements -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                        <!-- Learning Velocity -->
+                        <div class="bg-white rounded-2xl shadow-lg p-6">
+                            <h3 class="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2">
+                                <i class="ph-activity-bold text-orange-500"></i>
+                                Learning Velocity
+                            </h3>
+                            <div class="space-y-3">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-slate-600">Mon</span>
+                                    <div class="flex items-center gap-2">
+                                        <div class="w-16 bg-slate-200 rounded-full h-2">
+                                            <div class="bg-orange-500 h-2 rounded-full" style="width: 80%"></div>
+                                        </div>
+                                        <span class="text-sm font-semibold">4.2h</span>
+                                    </div>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-slate-600">Tue</span>
+                                    <div class="flex items-center gap-2">
+                                        <div class="w-16 bg-slate-200 rounded-full h-2">
+                                            <div class="bg-orange-500 h-2 rounded-full" style="width: 90%"></div>
+                                        </div>
+                                        <span class="text-sm font-semibold">4.8h</span>
+                                    </div>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-slate-600">Wed</span>
+                                    <div class="flex items-center gap-2">
+                                        <div class="w-16 bg-slate-200 rounded-full h-2">
+                                            <div class="bg-orange-500 h-2 rounded-full" style="width: 70%"></div>
+                                        </div>
+                                        <span class="text-sm font-semibold">3.7h</span>
+                                    </div>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-slate-600">Thu</span>
+                                    <div class="flex items-center gap-2">
+                                        <div class="w-16 bg-slate-200 rounded-full h-2">
+                                            <div class="bg-orange-500 h-2 rounded-full" style="width: 95%"></div>
+                                        </div>
+                                        <span class="text-sm font-semibold">5.1h</span>
+                                    </div>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-slate-600">Fri</span>
+                                    <div class="flex items-center gap-2">
+                                        <div class="w-16 bg-slate-200 rounded-full h-2">
+                                            <div class="bg-orange-500 h-2 rounded-full" style="width: 60%"></div>
+                                        </div>
+                                        <span class="text-sm font-semibold">3.2h</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Recent Achievements -->
+                        <div class="bg-white rounded-2xl shadow-lg p-6">
+                            <h3 class="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2">
+                                <i class="ph-medal-bold text-orange-500"></i>
+                                Recent Achievements
+                            </h3>
+                            <div class="space-y-3">
+                                <div class="flex items-center gap-3 p-3 bg-yellow-50 rounded-lg">
+                                    <div class="bg-yellow-100 p-2 rounded-full">
+                                        <i class="ph-crown-bold text-yellow-600"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-semibold text-slate-900">Week Warrior</p>
+                                        <p class="text-xs text-slate-600">Studied 7 days in a row</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-3 p-3 bg-blue-50 rounded-lg">
+                                    <div class="bg-blue-100 p-2 rounded-full">
+                                        <i class="ph-bullseye-bold text-blue-600"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-semibold text-slate-900">Perfect Score</p>
+                                        <p class="text-xs text-slate-600">100% accuracy in a session</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Study Planner Page -->
+                <div id="study-planner-page" class="page-content hidden">
+                    <header class="mb-8">
+                        <h2 class="text-4xl font-bold text-slate-900 mb-2 flex items-center gap-3">
+                            <i class="ph-calendar-check-bold text-orange-500"></i>
+                            Study Planner
+                        </h2>
+                        <p class="text-lg text-slate-600">Organize your learning sessions.</p>
+                    </header>
+
+                    <!-- Study Goals -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                        <div class="bg-white rounded-2xl shadow-lg p-6">
+                            <h3 class="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2">
+                                <i class="ph-target-bold text-orange-500"></i>
+                                Daily Goal
+                            </h3>
+                            <div class="text-center">
+                                <p class="text-3xl font-bold text-orange-600 mb-2">2.5h</p>
+                                <p class="text-slate-600 mb-4">Target study time</p>
+                                <div class="w-full bg-slate-200 rounded-full h-3">
+                                    <div class="bg-orange-500 h-3 rounded-full progress-fill" style="width: 80%"></div>
+                                </div>
+                                <p class="text-sm text-slate-500 mt-2">2.0h completed today</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-2xl shadow-lg p-6">
+                            <h3 class="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2">
+                                <i class="ph-calendar-bold text-orange-500"></i>
+                                Weekly Goal
+                            </h3>
+                            <div class="text-center">
+                                <p class="text-3xl font-bold text-green-600 mb-2">15h</p>
+                                <p class="text-slate-600 mb-4">Target study time</p>
+                                <div class="w-full bg-slate-200 rounded-full h-3">
+                                    <div class="bg-green-500 h-3 rounded-full progress-fill" style="width: 67%"></div>
+                                </div>
+                                <p class="text-sm text-slate-500 mt-2">10.1h completed this week</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Weekly Schedule -->
+                    <div class="bg-white rounded-2xl shadow-lg p-6 mb-8">
+                        <div class="flex items-center justify-between mb-6">
+                            <h3 class="text-xl font-bold text-slate-900 flex items-center gap-2">
+                                <i class="ph-calendar-dots-bold text-orange-500"></i>
+                                This Week
+                            </h3>
+                            <button class="bg-orange-500 text-white px-4 py-2 rounded-lg hover:bg-orange-600 transition-colors flex items-center gap-2">
+                                <i class="ph-plus-bold"></i>
+                                Schedule Session
+                            </button>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-7 gap-4">
+                            <!-- Monday -->
+                            <div class="text-center p-4 border-2 border-slate-200 rounded-xl">
+                                <p class="font-bold text-slate-900 mb-2">Mon</p>
+                                <div class="space-y-2">
+                                    <div class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">Math 2h</div>
+                                    <div class="bg-green-100 text-green-800 px-2 py-1 rounded text-xs">Science 1h ✓</div>
+                                </div>
+                            </div>
+
+                            <!-- Tuesday -->
+                            <div class="text-center p-4 border-2 border-slate-200 rounded-xl">
+                                <p class="font-bold text-slate-900 mb-2">Tue</p>
+                                <div class="space-y-2">
+                                    <div class="bg-purple-100 text-purple-800 px-2 py-1 rounded text-xs">History 1.5h</div>
+                                    <div class="bg-orange-100 text-orange-800 px-2 py-1 rounded text-xs">Languages 1h ✓</div>
+                                </div>
+                            </div>
+
+                            <!-- Wednesday -->
+                            <div class="text-center p-4 border-2 border-slate-200 rounded-xl">
+                                <p class="font-bold text-slate-900 mb-2">Wed</p>
+                                <div class="space-y-2">
+                                    <div class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">Math 2h ✓</div>
+                                    <div class="bg-green-100 text-green-800 px-2 py-1 rounded text-xs">Science 1h</div>
+                                </div>
+                            </div>
+
+                            <!-- Thursday -->
+                            <div class="text-center p-4 border-2 border-slate-200 rounded-xl">
+                                <p class="font-bold text-slate-900 mb-2">Thu</p>
+                                <div class="space-y-2">
+                                    <div class="bg-purple-100 text-purple-800 px-2 py-1 rounded text-xs">History 1.5h ✓</div>
+                                </div>
+                            </div>
+
+                            <!-- Friday -->
+                            <div class="text-center p-4 border-2 border-slate-200 rounded-xl">
+                                <p class="font-bold text-slate-900 mb-2">Fri</p>
+                                <div class="space-y-2">
+                                    <div class="bg-orange-100 text-orange-800 px-2 py-1 rounded text-xs">Languages 1h</div>
+                                </div>
+                            </div>
+
+                            <!-- Saturday -->
+                            <div class="text-center p-4 border-2 border-slate-200 rounded-xl">
+                                <p class="font-bold text-slate-900 mb-2">Sat</p>
+                                <p class="text-slate-400 text-sm">No sessions</p>
+                            </div>
+
+                            <!-- Sunday -->
+                            <div class="text-center p-4 border-2 border-slate-200 rounded-xl">
+                                <p class="font-bold text-slate-900 mb-2">Sun</p>
+                                <p class="text-slate-400 text-sm">No sessions</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Focus Tips -->
+                    <div class="bg-white rounded-2xl shadow-lg p-6">
+                        <h3 class="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2">
+                            <i class="ph-lightbulb-bold text-orange-500"></i>
+                            Focus Tips
+                        </h3>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="bg-blue-50 rounded-lg p-4">
+                                <div class="flex items-center gap-2 mb-2">
+                                    <i class="ph-timer-bold text-blue-600"></i>
+                                    <p class="font-semibold text-slate-900">Take Breaks</p>
+                                </div>
+                                <p class="text-sm text-slate-600">Use the Pomodoro technique: study for 25 minutes, then take a 5-minute break.</p>
+                            </div>
+                            <div class="bg-green-50 rounded-lg p-4">
+                                <div class="flex items-center gap-2 mb-2">
+                                    <i class="ph-eye-bold text-green-600"></i>
+                                    <p class="font-semibold text-slate-900">Review Weak Areas</p>
+                                </div>
+                                <p class="text-sm text-slate-600">Focus on topics where you scored below 70% accuracy in recent sessions.</p>
+                            </div>
+                            <div class="bg-purple-50 rounded-lg p-4">
+                                <div class="flex items-center gap-2 mb-2">
+                                    <i class="ph-trend-up-bold text-purple-600"></i>
+                                    <p class="font-semibold text-slate-900">Track Progress</p>
+                                </div>
+                                <p class="text-sm text-slate-600">Regularly check your analytics to see improvement trends and adjust your study plan.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Achievements Page -->
+                <div id="achievements-page" class="page-content hidden">
+                    <header class="mb-8">
+                        <h2 class="text-4xl font-bold text-slate-900 mb-2 flex items-center gap-3">
+                            <i class="ph-medal-bold text-orange-500"></i>
+                            Achievements
+                        </h2>
+                        <p class="text-lg text-slate-600">Celebrate your learning milestones and unlock new badges.</p>
+                    </header>
+
+                    <!-- Summary Stats -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                        <div class="bg-white rounded-2xl shadow-lg p-6 text-center">
+                            <div class="bg-yellow-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="ph-medal-bold text-2xl text-yellow-600"></i>
+                            </div>
+                            <p class="text-3xl font-bold text-slate-900 mb-1">12</p>
+                            <p class="text-slate-600">Total Badges</p>
+                        </div>
+
+                        <div class="bg-white rounded-2xl shadow-lg p-6 text-center">
+                            <div class="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="ph-star-bold text-2xl text-blue-600"></i>
+                            </div>
+                            <p class="text-3xl font-bold text-slate-900 mb-1">12,847</p>
+                            <p class="text-slate-600">XP Points</p>
+                        </div>
+
+                        <div class="bg-white rounded-2xl shadow-lg p-6 text-center">
+                            <div class="bg-green-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="ph-trophy-bold text-2xl text-green-600"></i>
+                            </div>
+                            <p class="text-3xl font-bold text-slate-900 mb-1">24</p>
+                            <p class="text-slate-600">Level</p>
+                        </div>
+                    </div>
+
+                    <!-- Achievement Gallery -->
+                    <div class="bg-white rounded-2xl shadow-lg p-6">
+                        <h3 class="text-xl font-bold text-slate-900 mb-6">Badge Collection</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                            <!-- Unlocked Achievements -->
+                            <div class="bg-green-50 border-2 border-green-200 rounded-xl p-4">
+                                <div class="flex items-center gap-3 mb-3">
+                                    <div class="bg-green-100 p-3 rounded-full">
+                                        <i class="ph-shooting-star-bold text-xl text-green-600"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-bold text-slate-900">First Steps</p>
+                                        <p class="text-xs text-slate-600">Complete your first study session</p>
+                                    </div>
+                                </div>
+                                <div class="bg-green-200 rounded-full h-2">
+                                    <div class="bg-green-500 h-2 rounded-full w-full"></div>
+                                </div>
+                                <p class="text-xs text-green-600 mt-2 font-semibold">✓ Unlocked</p>
+                            </div>
+
+                            <div class="bg-blue-50 border-2 border-blue-200 rounded-xl p-4">
+                                <div class="flex items-center gap-3 mb-3">
+                                    <div class="bg-blue-100 p-3 rounded-full">
+                                        <i class="ph-flame-bold text-xl text-blue-600"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-bold text-slate-900">Speed Learner</p>
+                                        <p class="text-xs text-slate-600">Complete 50 cards in one session</p>
+                                    </div>
+                                </div>
+                                <div class="bg-blue-200 rounded-full h-2">
+                                    <div class="bg-blue-500 h-2 rounded-full w-full"></div>
+                                </div>
+                                <p class="text-xs text-blue-600 mt-2 font-semibold">✓ Unlocked</p>
+                            </div>
+
+                            <!-- Locked Achievements -->
+                            <div class="bg-slate-50 border-2 border-slate-200 rounded-xl p-4 opacity-60">
+                                <div class="flex items-center gap-3 mb-3">
+                                    <div class="bg-slate-100 p-3 rounded-full">
+                                        <i class="ph-crown-bold text-xl text-slate-400"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-bold text-slate-900">Knowledge King</p>
+                                        <p class="text-xs text-slate-600">Achieve 100% accuracy across all subjects</p>
+                                    </div>
+                                </div>
+                                <div class="bg-slate-200 rounded-full h-2">
+                                    <div class="bg-slate-400 h-2 rounded-full" style="width: 75%"></div>
+                                </div>
+                                <p class="text-xs text-slate-500 mt-2">75% Complete</p>
+                            </div>
+
+                            <div class="bg-slate-50 border-2 border-slate-200 rounded-xl p-4 opacity-60">
+                                <div class="flex items-center gap-3 mb-3">
+                                    <div class="bg-slate-100 p-3 rounded-full">
+                                        <i class="ph-bullseye-bold text-xl text-slate-400"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-bold text-slate-900">Sharpshooter</p>
+                                        <p class="text-xs text-slate-600">Get 20 correct answers in a row</p>
+                                    </div>
+                                </div>
+                                <div class="bg-slate-200 rounded-full h-2">
+                                    <div class="bg-slate-400 h-2 rounded-full" style="width: 40%"></div>
+                                </div>
+                                <p class="text-xs text-slate-500 mt-2">40% Complete</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Knowledge Gaps Page -->
+                <div id="knowledge-gaps-page" class="page-content hidden">
+                    <header class="mb-8">
+                        <h2 class="text-4xl font-bold text-slate-900 mb-2 flex items-center gap-3">
+                            <i class="ph-magnifying-glass-bold text-orange-500"></i>
+                            Knowledge Gaps
+                        </h2>
+                        <p class="text-lg text-slate-600">Identify and work on your weak areas with personalized guidance.</p>
+                    </header>
+
+                    <!-- Summary Metrics -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                        <div class="bg-white rounded-2xl shadow-lg p-6 text-center">
+                            <div class="bg-red-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="ph-warning-bold text-2xl text-red-600"></i>
+                            </div>
+                            <p class="text-3xl font-bold text-red-600 mb-1">4</p>
+                            <p class="text-slate-600">Weak Areas</p>
+                        </div>
+
+                        <div class="bg-white rounded-2xl shadow-lg p-6 text-center">
+                            <div class="bg-orange-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="ph-cards-bold text-2xl text-orange-600"></i>
+                            </div>
+                            <p class="text-3xl font-bold text-orange-600 mb-1">41</p>
+                            <p class="text-slate-600">Cards to Review</p>
+                        </div>
+
+                        <div class="bg-white rounded-2xl shadow-lg p-6 text-center">
+                            <div class="bg-green-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="ph-trend-up-bold text-2xl text-green-600"></i>
+                            </div>
+                            <p class="text-3xl font-bold text-green-600 mb-1">+15%</p>
+                            <p class="text-slate-600">Improvement Rate</p>
+                        </div>
+                    </div>
+
+                    <!-- Areas Needing Attention -->
+                    <div class="bg-white rounded-2xl shadow-lg p-6 mb-8">
+                        <h3 class="text-xl font-bold text-slate-900 mb-6 flex items-center gap-2">
+                            <i class="ph-target-bold text-orange-500"></i>
+                            Areas Needing Attention
+                        </h3>
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between p-4 bg-red-50 rounded-lg border-l-4 border-red-500">
+                                <div class="flex-1">
+                                    <h4 class="font-semibold text-slate-900">Quadratic Equations</h4>
+                                    <p class="text-sm text-slate-600">Mathematics • 45% mastery</p>
+                                </div>
+                                <div class="text-right mr-4">
+                                    <p class="text-sm font-medium text-slate-600">Priority: High</p>
+                                    <div class="w-20 bg-slate-200 rounded-full h-2 mt-1">
+                                        <div class="bg-red-500 h-2 rounded-full" style="width: 45%"></div>
+                                    </div>
+                                </div>
+                                <button class="bg-red-500 text-white px-4 py-2 rounded-lg hover:bg-red-600 transition-colors">
+                                    Review
+                                </button>
+                            </div>
+
+                            <div class="flex items-center justify-between p-4 bg-orange-50 rounded-lg border-l-4 border-orange-500">
+                                <div class="flex-1">
+                                    <h4 class="font-semibold text-slate-900">Chemical Reactions</h4>
+                                    <p class="text-sm text-slate-600">Science • 52% mastery</p>
+                                </div>
+                                <div class="text-right mr-4">
+                                    <p class="text-sm font-medium text-slate-600">Priority: Medium</p>
+                                    <div class="w-20 bg-slate-200 rounded-full h-2 mt-1">
+                                        <div class="bg-orange-500 h-2 rounded-full" style="width: 52%"></div>
+                                    </div>
+                                </div>
+                                <button class="bg-orange-500 text-white px-4 py-2 rounded-lg hover:bg-orange-600 transition-colors">
+                                    Review
+                                </button>
+                            </div>
+
+                            <div class="flex items-center justify-between p-4 bg-yellow-50 rounded-lg border-l-4 border-yellow-500">
+                                <div class="flex-1">
+                                    <h4 class="font-semibold text-slate-900">World War II Timeline</h4>
+                                    <p class="text-sm text-slate-600">History • 38% mastery</p>
+                                </div>
+                                <div class="text-right mr-4">
+                                    <p class="text-sm font-medium text-slate-600">Priority: High</p>
+                                    <div class="w-20 bg-slate-200 rounded-full h-2 mt-1">
+                                        <div class="bg-yellow-500 h-2 rounded-full" style="width: 38%"></div>
+                                    </div>
+                                </div>
+                                <button class="bg-yellow-500 text-white px-4 py-2 rounded-lg hover:bg-yellow-600 transition-colors">
+                                    Review
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Personalized Recommendations -->
+                    <div class="bg-white rounded-2xl shadow-lg p-6">
+                        <h3 class="text-xl font-bold text-slate-900 mb-6 flex items-center gap-2">
+                            <i class="ph-lightbulb-bold text-orange-500"></i>
+                            Personalized Recommendations
+                        </h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="bg-blue-50 rounded-lg p-4">
+                                <h4 class="font-semibold text-slate-900 mb-2">Quadratic Equations</h4>
+                                <p class="text-sm text-slate-600 mb-3">Focus on understanding the quadratic formula and how to apply it to solve problems.</p>
+                                <div class="bg-blue-100 rounded p-2">
+                                    <p class="text-xs text-blue-800">💡 Tip: Practice with real-world applications like projectile motion problems.</p>
+                                </div>
+                            </div>
+
+                            <div class="bg-green-50 rounded-lg p-4">
+                                <h4 class="font-semibold text-slate-900 mb-2">Chemical Reactions</h4>
+                                <p class="text-sm text-slate-600 mb-3">Review balancing equations and understanding reaction types.</p>
+                                <div class="bg-green-100 rounded p-2">
+                                    <p class="text-xs text-green-800">🔬 Tip: Create flashcards with before/after states of reactions.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Add Card Modal -->
+    <div id="add-card-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden">
+        <div class="bg-white rounded-2xl shadow-2xl p-8 w-full max-w-md transform transition-all scale-95 opacity-0 border border-orange-100">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold text-slate-900 flex items-center gap-2">
+                    <i class="ph-plus-circle-bold text-orange-500"></i>
+                    Add New Flashcard
+                </h3>
+                <button id="close-modal-btn" class="text-slate-400 hover:text-slate-600 transition-colors p-2 rounded-lg hover:bg-slate-100">
+                    <i class="ph-x-bold text-xl"></i>
+                </button>
+            </div>
+            <form id="add-card-form">
+                <div class="mb-6">
+                    <label for="new-question" class="block text-sm font-semibold text-slate-700 mb-2">Question</label>
+                    <textarea id="new-question" rows="3" class="w-full border-2 border-slate-200 rounded-xl px-4 py-3 focus:outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-200 transition-all resize-none" placeholder="e.g., What is the capital of Japan?"></textarea>
+                </div>
+                <div class="mb-6">
+                    <label for="new-answer" class="block text-sm font-semibold text-slate-700 mb-2">Answer</label>
+                    <textarea id="new-answer" rows="3" class="w-full border-2 border-slate-200 rounded-xl px-4 py-3 focus:outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-200 transition-all resize-none" placeholder="e.g., Tokyo"></textarea>
+                </div>
+                <button type="submit" class="w-full bg-gradient-to-r from-orange-500 to-orange-600 text-white font-bold py-4 rounded-xl hover:from-orange-600 hover:to-orange-700 transition-all duration-200 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5">
+                    <i class="ph-check-bold mr-2"></i>
+                    Save Card
+                </button>
+            </form>
+        </div>
+    </div>
+
+
+    <!-- Frontend Logic -->
+    <script src="./js/app.js"></script>
+</body>
+</html>
